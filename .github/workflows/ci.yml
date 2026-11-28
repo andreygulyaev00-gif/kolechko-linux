@@ -38,16 +38,11 @@ jobs:
       - name: Verify package and launch on X11
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ./dist/Kolechko-Linux-amd64.deb xvfb xdotool desktop-file-utils
+          sudo apt-get install -y ./dist/Kolechko-Linux-amd64.deb xvfb xdotool x11-utils openbox dbus-daemon desktop-file-utils
           test "$(dpkg-query -W -f='${Architecture}' kolechko)" = 'amd64'
           desktop-file-validate /usr/share/applications/kolechko.desktop
           udevadm verify /usr/lib/udev/rules.d/70-kolechko.rules
-          xvfb-run -a bash -ec '
-            /opt/kolechko/Kolechko &
-            pid=$!
-            trap "kill $pid 2>/dev/null || true" EXIT
-            timeout 30s xdotool search --sync --onlyvisible --name "^Колечко$"
-          '
+          dbus-run-session -- xvfb-run -a .github/scripts/smoke-window.sh
       - name: Checksum
         run: cd dist && sha256sum Kolechko-Linux-amd64.deb > SHA256SUMS.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

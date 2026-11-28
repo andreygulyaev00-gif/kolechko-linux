@@ -10,6 +10,6 @@
     <ProjectReference Include="../../desktop/Kolechko.csproj" />
     <PackageReference Include="Avalonia.Headless" Version="11.3.23" />
     <Compile Include="../../desktop/IRingBackend.cs;../../desktop/RingController.cs;../../desktop/RingSettings.cs;../../desktop/RingReports.cs" />
-    <Compile Include="../../desktop/KolechkoUpdates.cs" />
+    <Compile Include="../../desktop/KolechkoUpdates.cs;../../desktop/InstallerDownload.cs" />
   </ItemGroup>
 </Project>

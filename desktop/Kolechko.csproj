@@ -16,6 +16,7 @@
     <PackageReference Include="Avalonia.X11" Version="11.3.23" />
     <PackageReference Include="Avalonia.Skia" Version="11.3.23" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <AvaloniaResource Include="Assets/logo.png" />
     <AvaloniaResource Include="Assets/kolechko-ring.png" />
   </ItemGroup>
 </Project>
