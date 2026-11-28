@@ -1,0 +1,4 @@
+# Bluetooth HID device uevents use bus ID 0005. The hidraw node itself
+# lacks the HID name, so load the HID parent's exported properties first.
+SUBSYSTEM=="hidraw", KERNELS=="0005:*", IMPORT{file}="/sys%p/device/uevent"
+SUBSYSTEM=="hidraw", ENV{HID_ID}=="0005:*", ENV{HID_NAME}=="JX-11", TAG+="uaccess"

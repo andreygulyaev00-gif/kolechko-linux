@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+# A connected ring gets its new seat ACL when it reconnects.
+if [ "$1" = configure ] && [ -d /run/udev ]; then
+    udevadm control --reload-rules
+fi

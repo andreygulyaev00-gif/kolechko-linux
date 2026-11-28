@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Kolechko
+Name[ru]=Колечко
+Comment=Configure a JX-11 Bluetooth ring
+Comment[ru]=Настройка кольца JX-11 для презентаций
+Exec=/opt/kolechko/Kolechko
+Icon=kolechko
+Terminal=false
+Categories=Utility;Accessibility;

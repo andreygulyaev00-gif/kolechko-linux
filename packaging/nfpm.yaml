@@ -1,0 +1,54 @@
+name: kolechko
+arch: amd64
+platform: linux
+version: ${PACKAGE_VERSION}
+section: utils
+priority: optional
+maintainer: Kolechko maintainers <andreygulyaev00-gif@users.noreply.github.com>
+homepage: https://github.com/andreygulyaev00-gif/kolechko-linux
+description: Configure a JX-11 Bluetooth ring for slide navigation on X11.
+license: MIT
+depends:
+  - bluez
+  - ca-certificates
+  - libc6 (>= 2.35)
+  - libgcc-s1
+  - libstdc++6
+  - libgssapi-krb5-2
+  - libicu78 | libicu76 | libicu74 | libicu72
+  - libssl3t64 | libssl3
+  - zlib1g
+  - libbrotli1
+  - tzdata
+  - libfontconfig1
+  - libfreetype6
+  - libx11-6
+  - libice6
+  - libsm6
+  - libx11-xcb1
+  - libxrandr2
+  - libxi6
+  - libxcursor1
+  - libxtst6
+  - libgl1
+  - udev
+  - xdg-utils
+contents:
+  - src: publish/
+    dst: /opt/kolechko/
+    type: tree
+  - src: packaging/kolechko.desktop
+    dst: /usr/share/applications/kolechko.desktop
+  - src: packaging/kolechko.png
+    dst: /usr/share/icons/hicolor/256x256/apps/kolechko.png
+  - src: packaging/70-kolechko.rules
+    dst: /usr/lib/udev/rules.d/70-kolechko.rules
+  - src: LICENSE
+    dst: /usr/share/doc/kolechko/copyright
+  - src: THIRD-PARTY-NOTICES.md
+    dst: /usr/share/doc/kolechko/THIRD-PARTY-NOTICES.md
+  - src: licenses/
+    dst: /usr/share/doc/kolechko/licenses/
+    type: tree
+scripts:
+  postinstall: packaging/postinst
